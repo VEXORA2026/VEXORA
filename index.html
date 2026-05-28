@@ -1,0 +1,126 @@
+<!-- VEXORA - Mini Instagram Clone (Improved Version) --><!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexora</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+    }header {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 10px;
+}
+
+.post-box {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.post {
+  background: white;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.post img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.like-btn {
+  background: none;
+  color: #ff2d55;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body><header>VEXORA</header><div class="container">  <div class="post-box">
+    <input type="text" id="username" placeholder="Your name" />
+    <input type="text" id="image" placeholder="Image URL" />
+    <textarea id="caption" placeholder="Write caption..."></textarea>
+    <button onclick="addPost()">Post</button>
+  </div>  <div id="feed"></div></div><script>
+function addPost() {
+  let user = document.getElementById('username').value;
+  let image = document.getElementById('image').value;
+  let caption = document.getElementById('caption').value;
+
+  if (!user || !image) {
+    alert("Please enter name and image");
+    return;
+  }
+
+  let post = document.createElement('div');
+  post.className = 'post';
+
+  post.innerHTML = `
+    <h3>${user}</h3>
+    <img src="${image}" />
+    <p>${caption}</p>
+    <div class="actions">
+      <button class="like-btn" onclick="likePost(this)">❤ Like</button>
+    </div>
+  `;
+
+  document.getElementById('feed').prepend(post);
+
+  document.getElementById('username').value = '';
+  document.getElementById('image').value = '';
+  document.getElementById('caption').value = '';
+}
+
+function likePost(btn) {
+  if (btn.innerHTML.includes("Liked")) {
+    btn.innerHTML = "❤ Like";
+  } else {
+    btn.innerHTML = "❤ Liked";
+  }
+}
+</script></body>
+</html>
